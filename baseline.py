@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.pipeline import Parallel
+from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 
@@ -24,3 +24,8 @@ pipe = Pipeline([
     ('prep', preprocessor), ('model', LogisticRegression(max_iter=1000))
 ])
 
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(pipe, X, y, cv=cv, scoring='roc_auc')
+
+print('ROC-AUC', scores)
+print(f'{scores.mean()} +- {scores.std()}')

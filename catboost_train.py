@@ -34,5 +34,22 @@ for fold, (tr_idx, val_idx) in enumerate(cv.split(X, y), 1):
         eval_metric='AUC',
         random_seed=42,
         early_stopping_rounds=100,
-        verbose=200
+        verbose=200,
+        metric_period=50,  
+        thread_count=-1
     )
+    model.fit(X_tr, y_tr, cat_features=cat_cols, eval_set=(X_val, y_val))
+    oof[val_idx] = model.predict_proba(X_val)[:, 1]
+    test_preds += model.predict_proba(X_test)[:, 1] / 5
+
+    fold_auc = roc_auc_score(y_val, oof[val_idx])
+    print(f"Fold {fold} ROC-AUC: {fold_auc:.5f}")
+
+print(f"{roc_auc_score(y, oof):.5f} VS LogReg: 0.83105)")
+
+sub = pd.DataFrame({
+    "id": test["id"],
+    "attrition": test_preds,
+})
+
+sub.to_csv('submission_catboost.csv', index=False)

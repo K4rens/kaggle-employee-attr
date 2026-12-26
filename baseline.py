@@ -29,3 +29,13 @@ scores = cross_val_score(pipe, X, y, cv=cv, scoring='roc_auc')
 
 print('ROC-AUC', scores)
 print(f'{scores.mean()} +- {scores.std()}')
+
+pipe.fit(X, y)
+preds = pipe.predict_proba(X_test)
+
+sub = pd.DataFrame({
+    'id': test['id'],
+    'attrition': preds[:, 1]
+
+})
+sub.to_csv('submission_baseline.csv', index=False)

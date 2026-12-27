@@ -38,4 +38,10 @@ sub = pd.DataFrame({
     'attrition': preds[:, 1]
 
 })
-sub.to_csv('submission_baseline.csv', index=False)
+
+sub = pd.DataFrame({
+    "id": test["id"],
+    "attrition": test_preds,
+})
+
+sub.to_csv('submission_lgbm.csv')

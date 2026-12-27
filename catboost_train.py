@@ -36,7 +36,7 @@ for fold, (tr_idx, val_idx) in enumerate(cv.split(X, y), 1):
         early_stopping_rounds=100,
         verbose=200,
         metric_period=50,  
-        thread_count=-1
+    thread_count=-1,
     )
     model.fit(X_tr, y_tr, cat_features=cat_cols, eval_set=(X_val, y_val))
     oof[val_idx] = model.predict_proba(X_val)[:, 1]

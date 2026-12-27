@@ -33,13 +33,16 @@ for fold, (tr_idx, val_idx) in enumerate(cv.split(X, y), 1):
     X_val, y_val = X.iloc[val_idx], y.iloc[val_idx]
 
     model = LGBMClassifier(
-        n_estimators=2000,
-        learning_rate=0.05,
-        num_leaves=31,
+        n_estimators=5000,
+        learning_rate=0.02,
+        num_leaves=15,
         subsample=0.8,
         colsample_bytree=0.8,
         random_state=42,
-        n_jobs=-1
+        n_jobs=-1,
+
+        min_child_samples=100,
+        reg_lambda=5
     )
     model.fit(
         X_tr, y_tr, eval_set = [(X_val, y_val)], eval_metric='auc', callbacks=[lgb.early_stopping(100), lgb.log_evaluation(200)]
